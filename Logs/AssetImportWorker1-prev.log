@@ -1,0 +1,376 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.4/staging' branch; Version is '6000.4.2f1 (7a4c1aeef971) revision 8014874'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Professional' Language: 'en' Physical Memory: 16125 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-08-14T16:53:09Z
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MyBook Z Series" at "2026-08-14T16:53:09.4219019Z"
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.4.2f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker1
+-projectPath
+C:/Users/MyBook Z Series/ProjectInsomnia
+-logFile
+Logs/AssetImportWorker1.log
+-srvPort
+50793
+-licensingIpc
+LicenseClient-MyBook Z Series
+-force-d3d12
+-job-worker-count
+5
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: C:/Users/MyBook Z Series/ProjectInsomnia
+C:/Users/MyBook Z Series/ProjectInsomnia
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Player connection [1528]  Target information:
+
+Player connection [1528]  * "[IP] 172.31.96.1 [Port] 0 [Flags] 2 [Guid] 415630813 [EditorId] 415630813 [Version] 1048832 [Id] WindowsEditor(7,ZACJSCC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [1528]  * "[IP] 192.168.1.4 [Port] 0 [Flags] 2 [Guid] 415630813 [EditorId] 415630813 [Version] 1048832 [Id] WindowsEditor(7,ZACJSCC) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [1528] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [1528] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 5
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 44.02 ms, found 5 plugins.
+Initialize engine version: 6000.4.2f1 (7a4c1aeef971)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/MyBook Z Series/ProjectInsomnia/Assets
+Forcing GfxDevice: Direct3D 12
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.1]
+    Renderer:        Intel(R) Iris(R) Xe Graphics (ID=0xa7a1)
+    Vendor:          Intel
+    VRAM:            8062 MB
+    App VRAM Budget: 7403 MB
+    Driver:          32.0.101.7088
+    Unified Memory Architecture
+    Cache Coherent UMA
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56688
+CodeReloadManager initialized
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.2f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.019936 seconds.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.542 seconds
+Domain Reload Profiling: 5402ms
+	BeginReloadAssembly (853ms)
+		CreateAndSetChildDomain (3ms)
+	RebuildCommonClasses (220ms)
+	RebuildNativeTypeToScriptingClass (88ms)
+	initialDomainReloadingComplete (460ms)
+	LoadAllAssembliesAndSetupDomain (1231ms)
+		LoadAssemblies (824ms)
+		AnalyzeDomain (1179ms)
+			TypeCache.Refresh (1173ms)
+				TypeCache.ScanAssembly (1103ms)
+	FinalizeReload (2549ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (297ms)
+			BeforeProcessingInitializeOnLoad (594ms)
+			ProcessInitializeOnLoadAttributes (697ms)
+			ProcessInitializeOnLoadMethodAttributes (508ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.18.1'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-MyBook Z Series"
+[Licensing::IpcConnector] LicenseClient-MyBook Z Series channel disconnected successfully.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MyBook Z Series-6000.4.2" at "2026-08-14T16:53:22.1172558Z"
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              42db8d47c4a54fd6b53cba8fc56c741f
+  Correlation Id:          e346a107aa40d079cc6f93658837afb8
+  External correlation Id: 4948407732891186368
+  Machine Id:              tWWAeM+O42OlkaieCXIqnjZ+KBo=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-MyBook Z Series-6000.4.2" (connect: 0.00s, validation: 0.01s, handshake: 12.05s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MyBook Z Series-6000.4.2-notifications" at "2026-08-14T16:53:34.171705Z"
+[Licensing::Module] Licensing Background thread has ended after 24.75s
+[Licensing::Module] Licensing is initialized (took 13.50s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 1375781550832-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Assembly Assembly-CSharp-Editor-firstpass.dll at Library/ScriptAssemblies/Assembly-CSharp-Editor-firstpass.dll not valid. Loading of assembly skipped.
+Assembly Assembly-CSharp-Editor.dll at Library/ScriptAssemblies/Assembly-CSharp-Editor.dll not valid. Loading of assembly skipped.
+Assembly Assembly-CSharp-firstpass.dll at Library/ScriptAssemblies/Assembly-CSharp-firstpass.dll not valid. Loading of assembly skipped.
+Assembly DocCodeExamples.dll at Library/ScriptAssemblies/DocCodeExamples.dll not valid. Loading of assembly skipped.
+Assembly TestNewCustomAssembly.dll at Library/ScriptAssemblies/TestNewCustomAssembly.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Animation.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Animation.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Aseprite.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Aseprite.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Common.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Common.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Psdimporter.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Psdimporter.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Sprite.Package.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Sprite.Package.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.SpriteShape.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.SpriteShape.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.2D.Tilemap.Package.EditorTests.dll at Library/ScriptAssemblies/Unity.2D.Tilemap.Package.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Collections.BurstCompatibilityGen.dll at Library/ScriptAssemblies/Unity.Collections.BurstCompatibilityGen.dll not valid. Loading of assembly skipped.
+Assembly Unity.Collections.DocCodeSamples.dll at Library/ScriptAssemblies/Unity.Collections.DocCodeSamples.dll not valid. Loading of assembly skipped.
+Assembly Unity.Collections.PerformanceTests.dll at Library/ScriptAssemblies/Unity.Collections.PerformanceTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Collections.Tests.dll at Library/ScriptAssemblies/Unity.Collections.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Collections.Tests.Playmode.dll at Library/ScriptAssemblies/Unity.Collections.Tests.Playmode.dll not valid. Loading of assembly skipped.
+Assembly Unity.InputSystem.IntegrationTests.dll at Library/ScriptAssemblies/Unity.InputSystem.IntegrationTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Mathematics.Tests.dll at Library/ScriptAssemblies/Unity.Mathematics.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Multiplayer.Center.Editor.Tests.dll at Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Multiplayer.Center.Tests.dll at Library/ScriptAssemblies/Unity.Multiplayer.Center.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Nuget.Mono-Cecil.dll at Library/ScriptAssemblies/Unity.Nuget.Mono-Cecil.dll not valid. Loading of assembly skipped.
+Assembly Unity.PathTracing.Editor.Tests.dll at Library/ScriptAssemblies/Unity.PathTracing.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.PathTracing.Runtime.Tests.dll at Library/ScriptAssemblies/Unity.PathTracing.Runtime.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.RenderPipelines.Core.Editor.Tests.dll at Library/ScriptAssemblies/Unity.RenderPipelines.Core.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.RenderPipelines.Core.Runtime.Tests.dll at Library/ScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.RenderPipelines.Universal.Config.Editor.Tests.dll at Library/ScriptAssemblies/Unity.RenderPipelines.Universal.Config.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.RenderPipelines.Universal.Editor.Tests.dll at Library/ScriptAssemblies/Unity.RenderPipelines.Universal.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.RenderPipelines.Universal.Runtime.Tests.dll at Library/ScriptAssemblies/Unity.RenderPipelines.Universal.Runtime.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Searcher.EditorTests.dll at Library/ScriptAssemblies/Unity.Searcher.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly Unity.ShaderGraph.Editor.Tests.dll at Library/ScriptAssemblies/Unity.ShaderGraph.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.TextMeshPro.Editor.Tests.dll at Library/ScriptAssemblies/Unity.TextMeshPro.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.TextMeshPro.Tests.dll at Library/ScriptAssemblies/Unity.TextMeshPro.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.UnifiedRayTracing.Editor.Tests.dll at Library/ScriptAssemblies/Unity.UnifiedRayTracing.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly UnityEditor.UI.Common.Tests.dll at Library/ScriptAssemblies/UnityEditor.UI.Common.Tests.dll not valid. Loading of assembly skipped.
+Assembly UnityEditor.UI.EditorTests.dll at Library/ScriptAssemblies/UnityEditor.UI.EditorTests.dll not valid. Loading of assembly skipped.
+Assembly UnityEngine.UI.Tests.dll at Library/ScriptAssemblies/UnityEngine.UI.Tests.dll not valid. Loading of assembly skipped.
+Refreshing native plugins compatible for Editor in 19.56 ms, found 5 plugins.
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+Refreshing native plugins compatible for Editor in 18.43 ms, found 5 plugins.
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  4.517 seconds
+Domain Reload Profiling: 23324ms
+	BeginReloadAssembly (14549ms)
+		DisableScriptedObjects (32ms)
+		CreateAndSetChildDomain (133ms)
+	RebuildCommonClasses (225ms)
+	RebuildNativeTypeToScriptingClass (75ms)
+	initialDomainReloadingComplete (480ms)
+	LoadAllAssembliesAndSetupDomain (3475ms)
+		LoadAssemblies (2461ms)
+		AnalyzeDomain (1612ms)
+			TypeCache.Refresh (1101ms)
+				TypeCache.ScanAssembly (1024ms)
+			BuildScriptInfoCaches (441ms)
+			ResolveRequiredComponents (62ms)
+	FinalizeReload (4519ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (12ms)
+			BeforeProcessingInitializeOnLoad (935ms)
+			ProcessInitializeOnLoadAttributes (1788ms)
+			ProcessInitializeOnLoadMethodAttributes (781ms)
+			AfterProcessingInitializeOnLoad (50ms)
+		AwakeInstancesAfterBackupRestoration (49ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+Refreshing native plugins compatible for Editor in 15.53 ms, found 5 plugins.
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 7309 unused Assets / (6.1 MB). Loaded Objects now: 8149.
+Memory consumption went from 165.0 MB to 158.9 MB.
+Total: 36.789400 ms (FindLiveObjects: 2.615300 ms CreateObjectMapping: 2.326100 ms MarkObjects: 21.481200 ms  DeleteObjects: 10.356600 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 28497.400775 seconds.
+  path: Assets/Project/Scripts/Combat/BattleHUDController.cs
+  importAddress: Guid(bb6b62ddd773eab45adc570dee1fc8b6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Project/Scripts/Combat/BattleHUDController.cs using Guid(bb6b62ddd773eab45adc570dee1fc8b6) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: 'f515544f06da71acf15625b1332bf98a') in 0.4666467 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c6c1ce40e2878d2561d6bfb85588000f DependenciesID=646cd7104fa42c975c79c3b9b891d10d StaticDependenciesID=ce42ad722e05e7d021ff48a84762f174 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000097 seconds.
+  path: Assets/_Recovery/0 (5).unity
+  importAddress: Guid(0a601152adbb46e479fb3bb1f7901f66) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/_Recovery/0 (5).unity using Guid(0a601152adbb46e479fb3bb1f7901f66) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: 'dd0f0f612f8e59808ba997ce538e669a') in 0.0899283 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=867ac236e8b5d6091ad649dcd846a095 DependenciesID=d6252625875a2d388b04cf5fac442308 StaticDependenciesID=c653786e45dbee6f729672c30fedc056 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000087 seconds.
+  path: Assets/Project/Scripts/Combat/BattleManager.cs
+  importAddress: Guid(44ad8a75e914f3c40897bf965073a1e4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Project/Scripts/Combat/BattleManager.cs using Guid(44ad8a75e914f3c40897bf965073a1e4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '6f2856410a2989e339e178aa908436cc') in 0.0495403 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=dcde98ca9e0ab02de27f2d5522674b70 DependenciesID=8431eda62bf0a93b200c8b495ae08daa StaticDependenciesID=987c6fd5d25b913ffdc97e8deef934df 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Prepare
+Refreshing native plugins compatible for Editor in 9.44 ms, found 4 plugins.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6493 unused Assets / (1.1 MB). Loaded Objects now: 7376.
+Memory consumption went from 154.6 MB to 153.6 MB.
+Total: 90.449600 ms (FindLiveObjects: 3.878900 ms CreateObjectMapping: 1.280800 ms MarkObjects: 82.232800 ms  DeleteObjects: 3.052000 ms)
+
+Prepare: number of updated asset objects reloaded= 43
+========================================================================
+Received Prepare
+Refreshing native plugins compatible for Editor in 10.21 ms, found 4 plugins.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 113 unused Assets / (5.9 MB). Loaded Objects now: 7220.
+Memory consumption went from 151.5 MB to 145.7 MB.
+Total: 34.373000 ms (FindLiveObjects: 0.961900 ms CreateObjectMapping: 1.208900 ms MarkObjects: 26.056700 ms  DeleteObjects: 6.141500 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Failed to load shader (instanceID 636, GUID 21322c8b137c66e49b86085d3c8161f6)
+Failed to load shader (instanceID 548, GUID 69c1f799e772cb6438f56c23efccb782)
+Refreshing native plugins compatible for Editor in 20.29 ms, found 4 plugins.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 7220.
+Memory consumption went from 146.8 MB to 146.8 MB.
+Total: 27.762800 ms (FindLiveObjects: 1.570100 ms CreateObjectMapping: 1.305800 ms MarkObjects: 24.822400 ms  DeleteObjects: 0.060700 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Failed to load shader (instanceID 736, GUID 14eb328de4b8eb245bb7cea29e4ac00b)
+Failed to load shader (instanceID 744, GUID 68e6db2ebdc24f95958faec2be5558d6)
+Failed to load shader (instanceID 636, GUID 21322c8b137c66e49b86085d3c8161f6)
+Failed to load shader (instanceID 730, GUID fe393ace9b354375a9cb14cdbbc28be4)
+Failed to load shader (instanceID 754, GUID 128e987d567d4e2c824d754223b3f3b0)
+Failed to load shader (instanceID 760, GUID c8d12adcee749c344b8117cf7c7eb912)
+Failed to load shader (instanceID 750, GUID 48bb5f55d8670e349b6e614913f9d910)
+Failed to load shader (instanceID 752, GUID 85187c2149c549c5b33f0cdb02836b17)
+Failed to load shader (instanceID 742, GUID bc1ede39bf3643ee8e493720e4259791)
+Failed to load shader (instanceID 748, GUID cf81c85f95fe47e1a27f6ae460cf182c)
+Failed to load shader (instanceID 762, GUID f7ada0af4f174f0694ca6a487b8f543d)
+Failed to load shader (instanceID 548, GUID 69c1f799e772cb6438f56c23efccb782)
+Failed to load shader (instanceID 734, GUID dd89cf5b9246416f84610a006f916af7)
+Failed to load shader (instanceID 740, GUID 0178fcb869bafef4690d177d31d17db8)
+Failed to load shader (instanceID 758, GUID a02a7d8c237544f1962732b55a9aebf1)
+Failed to load shader (instanceID 756, GUID 1e3b057af24249748ff873be7fafee47)
+Refreshing native plugins compatible for Editor in 42.94 ms, found 4 plugins.
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6539 unused Assets / (2.8 MB). Loaded Objects now: 7270.
+Memory consumption went from 154.4 MB to 151.6 MB.
+Total: 87.131800 ms (FindLiveObjects: 3.732500 ms CreateObjectMapping: 18.397400 ms MarkObjects: 47.224700 ms  DeleteObjects: 17.772000 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Failed to load shader (instanceID 736, GUID 14eb328de4b8eb245bb7cea29e4ac00b)
+Failed to load shader (instanceID 744, GUID 68e6db2ebdc24f95958faec2be5558d6)
+Failed to load shader (instanceID 636, GUID 21322c8b137c66e49b86085d3c8161f6)
+Failed to load shader (instanceID 730, GUID fe393ace9b354375a9cb14cdbbc28be4)
+Failed to load shader (instanceID 754, GUID 128e987d567d4e2c824d754223b3f3b0)
+Failed to load shader (instanceID 760, GUID c8d12adcee749c344b8117cf7c7eb912)
+Failed to load shader (instanceID 750, GUID 48bb5f55d8670e349b6e614913f9d910)
+Failed to load shader (instanceID 752, GUID 85187c2149c549c5b33f0cdb02836b17)
+Failed to load shader (instanceID 742, GUID bc1ede39bf3643ee8e493720e4259791)
+Failed to load shader (instanceID 748, GUID cf81c85f95fe47e1a27f6ae460cf182c)
+Failed to load shader (instanceID 762, GUID f7ada0af4f174f0694ca6a487b8f543d)
+Failed to load shader (instanceID 548, GUID 69c1f799e772cb6438f56c23efccb782)
+Failed to load shader (instanceID 734, GUID dd89cf5b9246416f84610a006f916af7)
+Failed to load shader (instanceID 740, GUID 0178fcb869bafef4690d177d31d17db8)
+Failed to load shader (instanceID 758, GUID a02a7d8c237544f1962732b55a9aebf1)
+Failed to load shader (instanceID 756, GUID 1e3b057af24249748ff873be7fafee47)
+Refreshing native plugins compatible for Editor in 14.93 ms, found 4 plugins.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 7270.
+Memory consumption went from 152.2 MB to 152.2 MB.
+Total: 20.803900 ms (FindLiveObjects: 1.194400 ms CreateObjectMapping: 1.206400 ms MarkObjects: 18.353400 ms  DeleteObjects: 0.046500 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Prepare
+Failed to load shader (instanceID 736, GUID 14eb328de4b8eb245bb7cea29e4ac00b)
+Failed to load shader (instanceID 744, GUID 68e6db2ebdc24f95958faec2be5558d6)
+Failed to load shader (instanceID 636, GUID 21322c8b137c66e49b86085d3c8161f6)
+Failed to load shader (instanceID 730, GUID fe393ace9b354375a9cb14cdbbc28be4)
+Failed to load shader (instanceID 754, GUID 128e987d567d4e2c824d754223b3f3b0)
+Failed to load shader (instanceID 760, GUID c8d12adcee749c344b8117cf7c7eb912)
+Failed to load shader (instanceID 750, GUID 48bb5f55d8670e349b6e614913f9d910)
+Failed to load shader (instanceID 752, GUID 85187c2149c549c5b33f0cdb02836b17)
+Failed to load shader (instanceID 742, GUID bc1ede39bf3643ee8e493720e4259791)
+Failed to load shader (instanceID 748, GUID cf81c85f95fe47e1a27f6ae460cf182c)
+Failed to load shader (instanceID 762, GUID f7ada0af4f174f0694ca6a487b8f543d)
+Failed to load shader (instanceID 548, GUID 69c1f799e772cb6438f56c23efccb782)
+Failed to load shader (instanceID 734, GUID dd89cf5b9246416f84610a006f916af7)
+Failed to load shader (instanceID 740, GUID 0178fcb869bafef4690d177d31d17db8)
+Failed to load shader (instanceID 758, GUID a02a7d8c237544f1962732b55a9aebf1)
+Failed to load shader (instanceID 756, GUID 1e3b057af24249748ff873be7fafee47)
+Refreshing native plugins compatible for Editor in 17.19 ms, found 4 plugins.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 7270.
+Memory consumption went from 154.7 MB to 154.7 MB.
+Total: 21.322200 ms (FindLiveObjects: 0.897100 ms CreateObjectMapping: 0.592600 ms MarkObjects: 19.790600 ms  DeleteObjects: 0.038100 ms)
+
+Prepare: number of updated asset objects reloaded= 0

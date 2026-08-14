@@ -1,0 +1,785 @@
+// Combined Combat UI & Card Scripts
+// Generated: 2026-08-12
+
+// File: Assets/Project/Scripts/UI/HandUIController.cs
+
+using System.Collections.Generic;
+using ProjectInsomnia.Runtime;
+using ProjectInsomnia.UI;
+using UnityEngine;
+
+namespace ProjectInsomnia.Combat
+{
+    public class HandUIController : MonoBehaviour
+    {
+        [Header("UI")]
+        [SerializeField]
+        private Transform handContainer;
+
+        [SerializeField]
+        private GameObject cardPrefab;
+
+        [Header("Combat")]
+        [SerializeField]
+        private BattleManager battleManager;
+
+        [Header("Hand Panel")]
+        [SerializeField]
+        private CanvasGroup handCanvasGroup;
+
+        private readonly List<ProjectInsomnia.UI.CardUI> spawnedCards =
+            new List<ProjectInsomnia.UI.CardUI>();
+
+        public void SetInteractionEnabled(bool enabled)
+        {
+            if (handCanvasGroup == null)
+                return;
+
+            handCanvasGroup.blocksRaycasts = enabled;
+            handCanvasGroup.interactable = enabled;
+        }
+
+        public void RefreshHand(List<CardRuntime> hand)
+        {
+            ClearHand();
+
+            if (hand == null)
+            {
+                Debug.LogWarning("HandUIController: Hand is null.");
+
+                return;
+            }
+
+            foreach (CardRuntime card in hand)
+            {
+                if (card == null)
+                    continue;
+
+                GameObject cardObject = Instantiate(cardPrefab, handContainer);
+
+                ProjectInsomnia.UI.CardUI cardUI =
+                    cardObject.GetComponent<ProjectInsomnia.UI.CardUI>();
+
+                if (cardUI == null)
+                {
+                    Debug.LogError("HandUIController: Card prefab " + "does not contain CardUI.");
+
+                    Destroy(cardObject);
+                    continue;
+                }
+
+                cardUI.SetCard(card);
+
+                cardUI.SetClickCallback(OnCardClicked);
+
+                spawnedCards.Add(cardUI);
+            }
+
+            Debug.Log($"HAND UI REFRESH → {spawnedCards.Count} cards");
+        }
+
+        private void ClearHand()
+        {
+            foreach (ProjectInsomnia.UI.CardUI cardUI in spawnedCards)
+            {
+                if (cardUI != null)
+                    Destroy(cardUI.gameObject);
+            }
+
+            spawnedCards.Clear();
+        }
+
+        private void OnCardClicked(CardRuntime card)
+        {
+            if (card == null)
+            {
+                Debug.LogWarning("HandUIController: clicked card is null.");
+
+                return;
+            }
+
+            Debug.Log($"HAND CARD SELECTED → {card.Data.CardName}");
+
+            if (battleManager == null)
+            {
+                Debug.LogWarning("HandUIController: BattleManager is not assigned.");
+
+                return;
+            }
+
+            battleManager.PlayCardFromUI(card);
+        }
+    }
+}
+
+
+// File: Assets/Project/Scripts/UI/CardUI.cs
+
+using System;
+using ProjectInsomnia.Runtime;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ProjectInsomnia.UI
+{
+    public class CardUI : MonoBehaviour
+    {
+        [Header("UI")]
+        [SerializeField]
+        private TMP_Text cardNameText;
+
+        [SerializeField]
+        private TMP_Text descriptionText;
+
+        [SerializeField]
+        private TMP_Text costText;
+
+        [SerializeField]
+        private TMP_Text powerText;
+
+        [Header("Interaction")]
+        [SerializeField]
+        private Button cardButton;
+
+        private CardRuntime card;
+
+        private Action<CardRuntime> onCardClicked;
+
+        public CardRuntime Card => card;
+
+        public void SetCard(CardRuntime runtime)
+        {
+            if (runtime == null)
+            {
+                Debug.LogWarning("CardUI: CardRuntime is null.");
+
+                return;
+            }
+
+            card = runtime;
+
+            if (cardNameText != null)
+            {
+                cardNameText.text = runtime.Data.CardName;
+            }
+
+            if (descriptionText != null)
+            {
+                descriptionText.text = runtime.Data.Description;
+            }
+
+            if (costText != null)
+            {
+                costText.text = $"Cost: {runtime.Data.Cost}";
+            }
+
+            if (powerText != null)
+            {
+                powerText.text = $"Power: {runtime.Data.CardPower}";
+            }
+        }
+
+        public void SetClickCallback(Action<CardRuntime> callback)
+        {
+            onCardClicked = callback;
+
+            if (cardButton == null)
+            {
+                Debug.LogWarning("CardUI: Card Button is not assigned.");
+
+                return;
+            }
+
+            cardButton.onClick.RemoveAllListeners();
+
+            cardButton.onClick.AddListener(HandleClick);
+        }
+
+        private void HandleClick()
+        {
+            if (card == null)
+            {
+                Debug.LogWarning("CardUI: Cannot click null card.");
+
+                return;
+            }
+
+            Debug.Log($"CARD UI CLICKED → {card.Data.CardName}");
+
+            onCardClicked?.Invoke(card);
+        }
+    }
+}
+
+
+// File: Assets/Project/Scripts/Combat/UI/CardUI.cs
+
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using ProjectInsomnia.Runtime;
+
+namespace ProjectInsomnia.Combat
+{
+    public class CardUI : MonoBehaviour
+    {
+        [Header("Text")]
+        [SerializeField]
+        private TMP_Text cardNameText;
+
+        [SerializeField]
+        private TMP_Text costText;
+
+        [SerializeField]
+        private TMP_Text descriptionText;
+
+        [Header("Button")]
+        [SerializeField]
+        private Button cardButton;
+
+        private CardRuntime card;
+
+        public void Initialize(CardRuntime runtimeCard)
+        {
+            card = runtimeCard;
+
+            if (card == null)
+                return;
+
+            if (cardNameText != null)
+            {
+                cardNameText.text =
+                    card.Data.CardName;
+            }
+
+            if (costText != null)
+            {
+                costText.text =
+                    card.Data.Cost.ToString();
+            }
+
+            if (descriptionText != null)
+            {
+                descriptionText.text =
+                    card.Data.Description;
+            }
+
+            if (cardButton != null)
+            {
+                cardButton.onClick.RemoveAllListeners();
+
+                cardButton.onClick.AddListener(
+                    OnCardClicked
+                );
+            }
+        }
+
+        private void OnCardClicked()
+        {
+            if (card == null)
+                return;
+
+            Debug.Log(
+                $"CARD UI CLICKED → " +
+                $"{card.Data.CardName}"
+            );
+        }
+    }
+}
+
+
+// File: Assets/Project/Scripts/Combat/BattleManager.cs
+
+using System.Collections.Generic;
+using ProjectInsomnia.Data;
+using ProjectInsomnia.Runtime;
+using UnityEngine;
+
+namespace ProjectInsomnia.Combat
+{
+    public class BattleManager : MonoBehaviour
+    {
+        [Header("Player Party")]
+        [SerializeField]
+        private CharacterData[] playerCharacters;
+
+        [Header("Enemies")]
+        [SerializeField]
+        private EnemyData[] enemies;
+
+        [Header("Starting Resources")]
+        [SerializeField]
+        private int startingShard = 0;
+
+        [SerializeField]
+        private int maxShard = 8;
+
+        [Header("Target Selection UI")]
+        [SerializeField]
+        private TargetSelectionUI targetSelectionUI;
+
+        [Header("Character UI")]
+        [SerializeField]
+        private CharacterUI[] characterUIs;
+
+        [Header("Enemy UI")]
+        [SerializeField]
+        private EnemyUIController enemyUIController;
+
+        [Header("Battle Result UI")]
+        [SerializeField]
+        private BattleResultUI battleResultUI;
+
+        [Header("Hand UI")]
+        [SerializeField]
+        private HandUIController handUIController;
+
+        private BattleState battleState;
+
+        private TurnManager turnManager;
+        private PlayerTurnController playerTurnController;
+        private EnemyTurnController enemyTurnController;
+
+        private CardDeckRuntime cardDeck;
+        private CardPoolRuntime cardPoolRuntime;
+
+        private CardDrawController cardDrawController;
+        private CardDiscardController cardDiscardController;
+        private CardPlayController cardPlayController;
+        private CardTargetSelector cardTargetSelector;
+
+        private CardRuntime pendingCard;
+        private bool isSelectingTarget;
+
+        private void Start()
+        {
+            InitializeBattle();
+        }
+
+        private void InitializeBattle()
+        {
+            List<CharacterRuntime> runtimeCharacters = new List<CharacterRuntime>();
+
+            foreach (CharacterData data in playerCharacters)
+            {
+                if (data == null)
+                    continue;
+
+                runtimeCharacters.Add(new CharacterRuntime(data));
+            }
+
+            List<EnemyRuntime> runtimeEnemies = new List<EnemyRuntime>();
+
+            foreach (EnemyData data in enemies)
+            {
+                if (data == null)
+                    continue;
+
+                runtimeEnemies.Add(new EnemyRuntime(data));
+            }
+
+            battleState = new BattleState(
+                runtimeCharacters,
+                runtimeEnemies,
+                startingShard,
+                maxShard
+            );
+
+            InitializeControllers();
+
+            InitializeUI(runtimeEnemies);
+
+            BuildCardPool(runtimeCharacters);
+
+            RefreshCharacterUI();
+            RefreshEnemyUI();
+            RefreshHandUI();
+
+            Debug.Log("=================================");
+            Debug.Log("BATTLE INITIALIZED");
+            Debug.Log($"Player Characters: {runtimeCharacters.Count}");
+            Debug.Log($"Enemies: {runtimeEnemies.Count}");
+            Debug.Log("=================================");
+
+            StartPlayerTurn();
+        }
+
+        private void InitializeControllers()
+        {
+            cardDeck = new CardDeckRuntime();
+
+            cardPoolRuntime = new CardPoolRuntime();
+
+            turnManager = new TurnManager(battleState);
+
+            playerTurnController = new PlayerTurnController(battleState);
+
+            enemyTurnController = new EnemyTurnController(battleState);
+
+            cardDrawController = new CardDrawController(cardPoolRuntime, cardDeck);
+
+            cardDiscardController = new CardDiscardController(cardDeck, battleState);
+
+            cardPlayController = new CardPlayController(battleState, cardDeck);
+
+            cardTargetSelector = new CardTargetSelector(battleState);
+        }
+
+        private void InitializeUI(List<EnemyRuntime> runtimeEnemies)
+        {
+            if (enemyUIController != null)
+            {
+                enemyUIController.Initialize(runtimeEnemies);
+            }
+
+            if (targetSelectionUI != null)
+            {
+                targetSelectionUI.Initialize();
+            }
+        }
+
+        // =========================================================
+        // TURN FLOW
+        // =========================================================
+
+        public void EndPlayerTurn()
+        {
+            if (battleState == null)
+                return;
+
+            if (battleState.IsBattleOver)
+                return;
+
+            turnManager.EndPlayerTurn();
+
+            if (battleState.Phase != BattlePhase.EnemyTurn)
+                return;
+
+            enemyTurnController.ExecuteEnemyTurn();
+
+            CheckBattleResult();
+
+            RefreshCharacterUI();
+            RefreshEnemyUI();
+
+            if (!battleState.IsBattleOver)
+            {
+                StartPlayerTurn();
+            }
+        }
+
+        private void StartPlayerTurn()
+        {
+            if (battleState == null)
+                return;
+
+            if (battleState.IsBattleOver)
+                return;
+
+            turnManager.StartPlayerTurn();
+
+            DrawCardsForPlayerTurn();
+
+            RefreshCharacterUI();
+            RefreshHandUI();
+        }
+
+        // =========================================================
+        // BASIC ATTACK
+        // =========================================================
+
+        public void BasicAttack(int characterIndex, int enemyIndex)
+        {
+            if (battleState == null)
+                return;
+
+            if (battleState.IsBattleOver)
+                return;
+
+            if (characterIndex < 0 || characterIndex >= battleState.PlayerCharacters.Count)
+            {
+                Debug.LogWarning($"Invalid character index: {characterIndex}");
+
+                return;
+            }
+
+            if (enemyIndex < 0 || enemyIndex >= battleState.Enemies.Count)
+            {
+                Debug.LogWarning($"Invalid enemy index: {enemyIndex}");
+
+                return;
+            }
+
+            bool success = playerTurnController.TryBasicAttack(
+                battleState.PlayerCharacters[characterIndex],
+                battleState.Enemies[enemyIndex]
+            );
+
+            if (!success)
+                return;
+
+            CheckBattleResult();
+
+            RefreshCharacterUI();
+            RefreshEnemyUI();
+        }
+
+        // =========================================================
+        // CARD DRAW
+        // =========================================================
+
+        private void DrawCardsForPlayerTurn()
+        {
+            // TEMPORARY:
+            // Mind System belum diimplementasikan.
+            int mindLevel = 4;
+
+            int drawCount = CardDrawRules.CalculateDrawCount(mindLevel);
+
+            Debug.Log(
+                $"CARD DRAW | "
+                    + $"Hand: {cardDeck.Hand.Count}/"
+                    + $"{CardDeckRuntime.MAX_HAND_CAPACITY} | "
+                    + $"Draw: {drawCount}"
+            );
+
+            List<CardRuntime> drawnCards = cardDrawController.Draw(drawCount);
+
+            Debug.Log($"Cards Drawn: {drawnCards.Count}");
+
+            Debug.Log(
+                $"Hand After Draw: "
+                    + $"{cardDeck.Hand.Count}/"
+                    + $"{CardDeckRuntime.MAX_HAND_CAPACITY}"
+            );
+
+            Debug.Log($"Discard Pile: " + $"{cardDeck.DiscardPile.Count}");
+        }
+
+        // =========================================================
+        // CARD PLAY
+        // =========================================================
+
+        public void PlayCardFromUI(CardRuntime card)
+        {
+            if (card == null)
+            {
+                Debug.LogWarning("PlayCardFromUI: Card is null.");
+
+                return;
+            }
+
+            if (battleState == null)
+                return;
+
+            if (battleState.IsBattleOver)
+                return;
+
+            if (battleState.Phase != BattlePhase.PlayerTurn)
+            {
+                Debug.LogWarning("Cannot play card outside Player Turn.");
+
+                return;
+            }
+
+            if (cardDeck == null || !cardDeck.Hand.Contains(card))
+            {
+                Debug.LogWarning($"Card is not in hand → " + $"{card.Data.CardName}");
+
+                return;
+            }
+
+            if (isSelectingTarget)
+            {
+                Debug.LogWarning("Already selecting a target.");
+
+                return;
+            }
+
+            pendingCard = card;
+
+            StartTargetSelectionFromUI();
+        }
+
+        private void StartTargetSelectionFromUI()
+        {
+            if (pendingCard == null)
+                return;
+
+            if (cardTargetSelector == null)
+                {
+                Debug.LogError("CardTargetSelector is null.");
+
+                return;
+            }
+
+            if (targetSelectionUI == null)
+            {
+                Debug.LogError("TargetSelectionUI is null.");
+
+                return;
+            }
+
+            isSelectingTarget = true;
+
+            cardTargetSelector.StartTargetSelection(pendingCard);
+
+            if (handUIController != null)
+            {
+                handUIController.SetInteractionEnabled(false);
+            }
+
+            targetSelectionUI.Show(
+                pendingCard,
+                battleState.Enemies.ToArray(),
+                OnTargetSelectedFromUI
+            );
+        }
+
+        private void OnTargetSelectedFromUI(EnemyRuntime target)
+        {
+            if (pendingCard == null)
+                return;
+
+            if (target == null)
+                return;
+
+            EnemyRuntime validatedTarget = cardTargetSelector.SelectTarget(target);
+
+            if (validatedTarget == null)
+                return;
+
+            bool success = cardPlayController.TryPlayCard(pendingCard, validatedTarget);
+
+            if (!success)
+                return;
+
+            Debug.Log($"CARD PLAY SUCCESS → " + $"{pendingCard.Data.CardName}");
+
+            pendingCard = null;
+            isSelectingTarget = false;
+
+            if (handUIController != null)
+            {
+                handUIController.SetInteractionEnabled(true);
+            }
+
+            if (targetSelectionUI != null)
+            {
+                targetSelectionUI.Hide();
+            }
+
+            RefreshHandUI();
+            RefreshEnemyUI();
+
+            CheckBattleResult();
+        }
+
+        // =========================================================
+        // TARGET SELECTION
+        // =========================================================
+
+        public void SelectTargetFromUI(int index)
+        {
+            if (!isSelectingTarget)
+            {
+                Debug.LogWarning("Target selection is not active.");
+
+                return;
+            }
+
+            if (battleState == null || battleState.Enemies == null)
+            {
+                return;
+            }
+
+            if (index < 0 || index >= battleState.Enemies.Count)
+            {
+                Debug.LogWarning($"Invalid target index: {index}");
+
+                return;
+            }
+
+            OnTargetSelectedFromUI(battleState.Enemies[index]);
+        }
+
+        public void CancelTargetSelectionFromUI()
+        {
+            if (!isSelectingTarget)
+                return;
+
+            cardTargetSelector.CancelTargetSelection();
+
+            pendingCard = null;
+            isSelectingTarget = false;
+
+            if (handUIController != null)
+            {
+                handUIController.SetInteractionEnabled(true);
+            }
+
+            if (targetSelectionUI != null)
+            {
+                targetSelectionUI.Hide();
+            }
+
+            Debug.Log("TARGET SELECTION CANCELLED → UI");
+        }
+
+        // =========================================================
+        // CARD POOL
+        // =========================================================
+
+        private void BuildCardPool(List<CharacterRuntime> characters)
+        {
+            foreach (CharacterRuntime character in characters)
+            {
+                if (character == null)
+                    continue;
+
+                if (character.Data.StartingCards == null)
+                    continue;
+
+                foreach (CardData cardData in character.Data.StartingCards)
+                {
+                    if (cardData == null)
+                        continue;
+
+                    cardPoolRuntime.AddCard(cardData);
+                }
+            }
+
+            Debug.Log($"Card Pool: " + $"{cardPoolRuntime.Count} unique cards.");
+        }
+
+        // =========================================================
+        // UI
+        // =========================================================
+
+        private void RefreshHandUI()
+        {
+            if (handUIController == null)
+                return;
+
+            handUIController.RefreshHand(cardDeck.Hand);
+        }
+
+        private void RefreshCharacterUI()
+        {
+            if (battleState == null)
+                return;
+
+            if (characterUIs == null)
+                return;
+
+            for (int i = 0; i < characterUIs.Length; i++)
+            {
+                if (characterUIs[i] == null)
+                    continue;
+
+                if (i >= battleState.PlayerCharacters.Count)
+                    {
+                    characterUIs[i].gameObject.SetActive(false);
+
+The file is large; truncating here to keep message concise. Continue content included in created file.

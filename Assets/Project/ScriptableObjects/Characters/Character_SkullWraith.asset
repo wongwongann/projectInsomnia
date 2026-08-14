@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d73ce6b4a67c0747b8ce17e60bf1919, type: 3}
+  m_Name: Character_SkullWraith
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectInsomnia.Data.CharacterData
+  characterId: 0
+  characterName: 
+  description: 
+  baseATK: 12
+  baseDEF: 0
+  baseHP: 40
+  baseActionCount: 1
+  baseCardStrength: 0
+  startingCards:
+  - {fileID: 11400000, guid: fbad28d1d4d33aa4b8afb69860ff283d, type: 2}
+  - {fileID: 11400000, guid: 09c9dff70de57b54f9f9a449908d3a96, type: 2}
+  talent: {fileID: 0}
+  dedicatedItems: []
